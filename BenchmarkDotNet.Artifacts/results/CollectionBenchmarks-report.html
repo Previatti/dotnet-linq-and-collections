@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>CollectionBenchmarks-20260116-235441</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.13.8, macOS 15.7.2 (24G325) [Darwin 24.6.0]
+Intel Core i9-9880H CPU 2.30GHz, 1 CPU, 16 logical and 8 physical cores
+.NET SDK 10.0.100-preview.3.25201.16
+  [Host]     : .NET 8.0.15 (8.0.1525.16413), X64 RyuJIT AVX2
+  DefaultJob : .NET 8.0.15 (8.0.1525.16413), X64 RyuJIT AVX2
+</code></pre>
+<pre><code></code></pre>
+
+<table>
+<thead><tr><th>Method   </th><th>N</th><th>Mean  </th><th>Error</th><th>StdDev</th><th>Gen0</th><th>Gen1</th><th>Gen2</th><th>Allocated</th>
+</tr>
+</thead><tbody><tr><td>Filter_ForLoop</td><td>1000</td><td>16.073 &mu;s</td><td>0.2983 &mu;s</td><td>0.3982 &mu;s</td><td>0.9766</td><td>-</td><td>-</td><td>8408 B</td>
+</tr><tr><td>Filter_Foreach</td><td>1000</td><td>18.148 &mu;s</td><td>0.2670 &mu;s</td><td>0.2498 &mu;s</td><td>1.0071</td><td>-</td><td>-</td><td>8448 B</td>
+</tr><tr><td>Filter_Linq</td><td>1000</td><td>15.985 &mu;s</td><td>0.1613 &mu;s</td><td>0.1347 &mu;s</td><td>1.0071</td><td>-</td><td>-</td><td>8576 B</td>
+</tr><tr><td>Project_ForLoop</td><td>1000</td><td>12.754 &mu;s</td><td>0.1792 &mu;s</td><td>0.1589 &mu;s</td><td>6.7596</td><td>0.6714</td><td>-</td><td>56624 B</td>
+</tr><tr><td>Project_Foreach</td><td>1000</td><td>13.963 &mu;s</td><td>0.1882 &mu;s</td><td>0.1760 &mu;s</td><td>6.7596</td><td>0.6409</td><td>-</td><td>56664 B</td>
+</tr><tr><td>Project_Linq</td><td>1000</td><td>9.386 &mu;s</td><td>0.1864 &mu;s</td><td>0.1831 &mu;s</td><td>5.7526</td><td>0.8087</td><td>-</td><td>48152 B</td>
+</tr><tr><td>Find_Foreach</td><td>1000</td><td>7.075 &mu;s</td><td>0.1352 &mu;s</td><td>0.1388 &mu;s</td><td>-</td><td>-</td><td>-</td><td>40 B</td>
+</tr><tr><td>Find_Linq</td><td>1000</td><td>10.807 &mu;s</td><td>0.2157 &mu;s</td><td>0.3662 &mu;s</td><td>0.0153</td><td>-</td><td>-</td><td>128 B</td>
+</tr><tr><td>Sort_ForLoop</td><td>1000</td><td>125.210 &mu;s</td><td>2.1249 &mu;s</td><td>1.7744 &mu;s</td><td>0.7324</td><td>-</td><td>-</td><td>8080 B</td>
+</tr><tr><td>Sort_Linq</td><td>1000</td><td>133.339 &mu;s</td><td>2.6194 &mu;s</td><td>5.5251 &mu;s</td><td>4.1504</td><td>-</td><td>-</td><td>36328 B</td>
+</tr><tr><td>Filter_ForLoop</td><td>10000</td><td>177.733 &mu;s</td><td>3.2739 &mu;s</td><td>4.1405 &mu;s</td><td>15.3809</td><td>1.4648</td><td>-</td><td>131384 B</td>
+</tr><tr><td>Filter_Foreach</td><td>10000</td><td>193.637 &mu;s</td><td>3.5930 &mu;s</td><td>8.4692 &mu;s</td><td>15.3809</td><td>1.2207</td><td>-</td><td>131424 B</td>
+</tr><tr><td>Filter_Linq</td><td>10000</td><td>171.902 &mu;s</td><td>2.7975 &mu;s</td><td>2.3360 &mu;s</td><td>15.3809</td><td>1.2207</td><td>-</td><td>131552 B</td>
+</tr><tr><td>Project_ForLoop</td><td>10000</td><td>433.594 &mu;s</td><td>4.5015 &mu;s</td><td>3.7589 &mu;s</td><td>83.0078</td><td>41.5039</td><td>41.5039</td><td>662508 B</td>
+</tr><tr><td>Project_Foreach</td><td>10000</td><td>443.756 &mu;s</td><td>7.7828 &mu;s</td><td>6.8993 &mu;s</td><td>83.0078</td><td>41.5039</td><td>41.5039</td><td>662548 B</td>
+</tr><tr><td>Project_Linq</td><td>10000</td><td>103.224 &mu;s</td><td>1.4076 &mu;s</td><td>1.3167 &mu;s</td><td>57.1289</td><td>19.0430</td><td>-</td><td>480152 B</td>
+</tr><tr><td>Find_Foreach</td><td>10000</td><td>7.126 &mu;s</td><td>0.0599 &mu;s</td><td>0.0500 &mu;s</td><td>-</td><td>-</td><td>-</td><td>40 B</td>
+</tr><tr><td>Find_Linq</td><td>10000</td><td>10.550 &mu;s</td><td>0.1880 &mu;s</td><td>0.2165 &mu;s</td><td>0.0153</td><td>-</td><td>-</td><td>128 B</td>
+</tr><tr><td>Sort_ForLoop</td><td>10000</td><td>1,767.722 &mu;s</td><td>12.6775 &mu;s</td><td>11.2383 &mu;s</td><td>7.8125</td><td>-</td><td>-</td><td>80081 B</td>
+</tr><tr><td>Sort_Linq</td><td>10000</td><td>1,818.104 &mu;s</td><td>35.8000 &mu;s</td><td>51.3433 &mu;s</td><td>234.3750</td><td>234.3750</td><td>39.0625</td><td>360356 B</td>
+</tr></tbody></table>
+</body>
+</html>
